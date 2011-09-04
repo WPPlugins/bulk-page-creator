@@ -4,6 +4,14 @@ jQuery(document).ready(function(){
     if(jQuery('#page_id').size()==0){
         jQuery('#page_ids').append('<select id="page_id" name="page_id"><option value="">(No Parent)</option></select>');
     }
+    
+    jQuery('#pcontent').change(function(){
+        if(jQuery(this).val()==1){
+            jQuery('#sc-pages-content-div').hide();
+        }else{
+            jQuery('#sc-pages-content-div').show();
+        }
+    });
 });
 
 function sc_add_page(){

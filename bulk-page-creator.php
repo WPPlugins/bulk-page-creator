@@ -3,7 +3,7 @@
 Plugin Name: Bulk Page Creator
 Plugin URI: http://solid-code.co.uk/2011/05/bulk-page-creator/
 Description: Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site.
-Version: 1.0.1
+Version: 1.0.2
 Author: Dagan Lev
 Author URI: http://solid-code.co.uk
 
@@ -70,12 +70,17 @@ if (!class_exists("sc_bulk_page_creator")) {
 						}
 						if($parent==-1) $parent = 0;
 						
+						$pcontent = '';
+						if($_POST['pcontent']=='2'){
+							$pcontent = str_ireplace('[pagetitle]','<h1>' . htmlentities($rres[5]) . '</h1>',$_POST['sc-pages-content']);
+						}
+						
 						$params = array( 
 							'post_type' => 'page',
 							'post_status' => 'publish',
 							'post_parent' => $parent,
 							'post_title' => rtrim($rres[5]),
-							'post_content' => '<h1>' . htmlentities($rres[5]) . '</h1>');
+							'post_content' => $pcontent);
 						
 						global $wpdb;
 						$params['menu_order'] = $wpdb->get_var("SELECT MAX(menu_order)+1 AS menu_order FROM {$wpdb->posts} WHERE post_type='page'");
@@ -121,6 +126,17 @@ if (!class_exists("sc_bulk_page_creator")) {
 			<form id="sc-add-pages" name="sc-add-pages" method="post" action="?page=<?php echo $_GET['page']; ?>">
 				<textarea id="sc-pages" name="sc-pages" style="display:none;"></textarea>
 				<p>When you are ready to commit your changes to the site just click the button below...</p>
+				<select id="pcontent" name="pcontent">
+					<option value="1">Create Empty Pages</option>
+					<option value="2">Set Pages Content</option>
+				</select>
+				<div id="sc-pages-content-div" style="display:none;">
+					<p>
+						You can specify default content for all the pages in the text area below.<br />
+						You can also use the [pagetitle] short code to add a H1 (header) tag with the individual page title...
+					</p>
+					<textarea cols="60" rows="5" id="sc-pages-content" name="sc-pages-content"></textarea><br /><br />
+				</div>
 				<input type="submit" class="button-primary" value="Update Site" />
 			</form>
 		</div>
