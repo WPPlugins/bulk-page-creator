@@ -12,6 +12,14 @@ jQuery(document).ready(function(){
             jQuery('#sc-pages-content-div').show();
         }
     });
+    
+    jQuery('#sc-page-name, #page_ids').keypress(function(event){
+        if(event.which==13){
+            if(jQuery('#sc-page-name').val()!=''){
+                sc_add_page();
+            }
+        }
+    });
 });
 
 function sc_add_page(){

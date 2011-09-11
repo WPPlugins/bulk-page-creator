@@ -28,6 +28,8 @@ To install this plugin please use the "install" feature from the WordPress site.
 = 1.0.1 =
 Fixed issue with extra spaces at end of page titles
 
+= 1.0.3 =
+Added a trigger when pressing enter on the page name to add it automatically to the list
 
 == Screenshots ==
 
