@@ -31,6 +31,9 @@ Fixed issue with extra spaces at end of page titles
 = 1.0.3 =
 Added a trigger when pressing enter on the page name to add it automatically to the list
 
+= 1.0.4 =
+Added a "draft" option to publish pages in draft status
+
 == Screenshots ==
 
 1. View of bulk page creator screen

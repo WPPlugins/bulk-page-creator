@@ -20,6 +20,28 @@ jQuery(document).ready(function(){
             }
         }
     });
+    
+    //get the draft pages
+    var valDrafts = jQuery('#pagesDraft').val();
+    if(valDrafts!=''){
+        if(valDrafts.match(',')){
+            //its an array
+            var arrDrafts = valDrafts.split(",");
+            for(idraft=0;idraft<arrDrafts.length;idraft++){
+                if(jQuery('ul.sc-pages li.page-item-' + arrDrafts[idraft]).children('ul').size()>0){
+                   jQuery('ul.sc-pages li.page-item-' + arrDrafts[idraft]).children('ul').before(' - <b style="font-size:12px;color:red;">draft</b>'); 
+                }else{
+                    jQuery('ul.sc-pages li.page-item-' + arrDrafts[idraft]).append(' - <b style="font-size:12px;color:red;">draft</b>');   
+                }
+            }
+        }else{
+            if(jQuery('ul.sc-pages li.page-item-' + valDrafts).children('ul').size()>0){
+                jQuery('ul.sc-pages li.page-item-' + valDrafts).children('ul').before(' - <b style="font-size:12px;color:red;">draft</b>'); 
+            }else{
+                jQuery('ul.sc-pages li.page-item-' + valDrafts).append(' - <b style="font-size:12px;color:red;">draft</b>');   
+            }
+        }
+    }
 });
 
 function sc_add_page(){

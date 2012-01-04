@@ -3,7 +3,7 @@
 Plugin Name: Bulk Page Creator
 Plugin URI: http://solid-code.co.uk/2011/05/bulk-page-creator/
 Description: Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site.
-Version: 1.0.3
+Version: 1.0.4
 Author: Dagan Lev
 Author URI: http://solid-code.co.uk
 
@@ -36,8 +36,10 @@ if (!class_exists("sc_bulk_page_creator")) {
 	if (isset($sc_bpc_var)) {
 		//Add Actions
 		add_action('admin_menu', 'sc_bpc_page');
-		add_action('admin_print_scripts', 'sc_bpc_scripts');
-		add_action('admin_print_styles', 'sc_bpc_styles');
+		if(isset($_GET['page'])&&$_GET['page']=='sc_bpc_page'){
+			add_action('admin_print_scripts', 'sc_bpc_scripts');
+			add_action('admin_print_styles', 'sc_bpc_styles');
+		}
 	}
 	
 	function sc_bpc_page(){
@@ -77,7 +79,7 @@ if (!class_exists("sc_bulk_page_creator")) {
 						
 						$params = array( 
 							'post_type' => 'page',
-							'post_status' => 'publish',
+							'post_status' => $_POST['posttype'],
 							'post_parent' => $parent,
 							'post_title' => rtrim($rres[5]),
 							'post_content' => $pcontent);
@@ -103,11 +105,10 @@ if (!class_exists("sc_bulk_page_creator")) {
 			<h3>Site Pages</h3>
 			<ul class="sc-pages">
 			<?php
-				echo preg_replace('/<a[^>]*>([^<]*)<\/a>/','\\1',wp_list_pages('title_li=&echo=0'));
+				echo preg_replace('/<a[^>]*>([^<]*)<\/a>/','\\1',wp_list_pages('title_li=&echo=0&post_status=draft,publish'));
 			?>
 			</ul>
 			<h3>Add pages</h3>
-			
 			<table>
 				<tr>
 					<td>Page Name</td>
@@ -117,7 +118,7 @@ if (!class_exists("sc_bulk_page_creator")) {
 				<tr>
 					<td><input size="50" type="text" id="sc-page-name" name="sc-page-name" /></td>
 					<td id="page_ids">
-						<?php wp_dropdown_pages('sort_column=menu_order&show_option_none=(No Parent)'); ?>
+						<?php wp_dropdown_pages('sort_column=menu_order&post_status=draft,publish&show_option_none=(No Parent)'); ?>
 					</td>
 					<td><input onclick="sc_add_page();" type="button" class="button-secondary" value="Add Page" /></td>
 				</tr>
@@ -129,7 +130,11 @@ if (!class_exists("sc_bulk_page_creator")) {
 				<select id="pcontent" name="pcontent">
 					<option value="1">Create Empty Pages</option>
 					<option value="2">Set Pages Content</option>
-				</select>
+				</select><br /><br />
+				Pages Status: <select id="posttype" name="posttype">
+					<option value="publish">published</option>
+					<option value="draft">draft</option>
+				</select><br /><br />
 				<div id="sc-pages-content-div" style="display:none;">
 					<p>
 						You can specify default content for all the pages in the text area below.<br />
@@ -140,6 +145,18 @@ if (!class_exists("sc_bulk_page_creator")) {
 				<input type="submit" class="button-primary" value="Update Site" />
 			</form>
 		</div>
+		<input type="hidden" id="pagesDraft" name="pagesDraft" value="<?php
+					$tmpDrafts = '';
+					$drafts = get_pages('post_status=draft&post_type=page&hierarchical=0');
+					foreach($drafts as $draft){
+						if($tmpDrafts==''){
+							$tmpDrafts = $draft->ID;
+						}else{
+							$tmpDrafts .= ',' . $draft->ID;
+						}
+					}
+					echo $tmpDrafts;
+		?>" />
 		<?php
 	}
 }
