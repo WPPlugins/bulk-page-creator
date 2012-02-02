@@ -51,6 +51,18 @@ function sc_add_page(){
     if(jQuery('#sc-page-name').val()=='') chkfrm += 'Please enter a page name\n';
     
     if(chkfrm==''){
+        if(jQuery('#multiPages').attr('checked')){
+            if(jQuery('#sc-page-name').val().match(/,/)){
+                //add multiple pages
+                var pageNames = jQuery('#sc-page-name').val().split(",");
+                for(ipnames=0;ipnames<pageNames.length;ipnames++){
+                    jQuery('#sc-page-name').val(pageNames[ipnames]);
+                    sc_add_page();
+                }
+                //exit the process
+                return false;
+            }
+        }
         var parent = jQuery('#page_id').val();
         if(parent==''){
             parent = -1;

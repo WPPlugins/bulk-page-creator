@@ -34,6 +34,9 @@ Added a trigger when pressing enter on the page name to add it automatically to 
 = 1.0.4 =
 Added a "draft" option to publish pages in draft status
 
+= 1.0.5 =
+Added a multiple page addition with comma seperation
+
 == Screenshots ==
 
 1. View of bulk page creator screen

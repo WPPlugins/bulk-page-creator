@@ -3,7 +3,7 @@
 Plugin Name: Bulk Page Creator
 Plugin URI: http://solid-code.co.uk/2011/05/bulk-page-creator/
 Description: Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site.
-Version: 1.0.4
+Version: 1.0.5
 Author: Dagan Lev
 Author URI: http://solid-code.co.uk
 
@@ -109,6 +109,10 @@ if (!class_exists("sc_bulk_page_creator")) {
 			?>
 			</ul>
 			<h3>Add pages</h3>
+			<p>
+			<input type="checkbox" id="multiPages" name="multiPages" checked="checked" /> Multiple Pages mode<br />
+			<small>allows you to create multiple pages by seperating them with a comma; I.E. test1,test2,test3 - will create three pages (do not leave any spaces).</small>
+			</p>
 			<table>
 				<tr>
 					<td>Page Name</td>
