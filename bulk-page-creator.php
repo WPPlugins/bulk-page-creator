@@ -3,7 +3,7 @@
 Plugin Name: Bulk Page Creator
 Plugin URI: http://solid-code.co.uk/2011/05/bulk-page-creator/
 Description: Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site.
-Version: 1.0.8
+Version: 1.0.9
 Author: Dagan Lev
 Author URI: http://solid-code.co.uk
 
@@ -22,6 +22,10 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit('no access'); // disable direct access
+}
+
 if (!class_exists("sc_bulk_page_creator")) {
 	class sc_bulk_page_creator{
 		//the constructor that initializes the class
@@ -48,12 +52,12 @@ if (!class_exists("sc_bulk_page_creator")) {
 	}
 	
 	function sc_bpc_scripts(){
-		wp_register_script('sc-bpc-js', WP_PLUGIN_URL.'/bulk-page-creator/my-script.js', array('jquery'));
+		wp_register_script('sc-bpc-js', plugins_url() .'/bulk-page-creator/my-script.js', array('jquery'));
 		wp_enqueue_script('sc-bpc-js');
 	}
 	
 	function sc_bpc_styles(){
-		wp_register_style('sc-bpc-css',WP_PLUGIN_URL.'/bulk-page-creator/my-style.css');
+		wp_register_style('sc-bpc-css',plugins_url().'/bulk-page-creator/my-style.css');
 		wp_enqueue_style('sc-bpc-css');
 	}
 	
