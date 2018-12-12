@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name: Bulk Page Creator
-Plugin URI: http://solid-code.co.uk/2011/05/bulk-page-creator/
+Plugin URI: https://solid-code.co.uk/
 Description: Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site.
-Version: 1.0.9
+Version: 1.1.1
 Author: Dagan Lev
-Author URI: http://solid-code.co.uk
+Author URI: https://solid-code.co.uk
 
 Copyright 2011 Solid Code  (email : dagan@solid-code.co.uk)
 
@@ -28,9 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if (!class_exists("sc_bulk_page_creator")) {
 	class sc_bulk_page_creator{
-		//the constructor that initializes the class
-		function sc_bulk_page_creator() {
-		}
+		//Empty class
 	}
 	
 	//initialize the class to a variable
@@ -62,6 +60,7 @@ if (!class_exists("sc_bulk_page_creator")) {
 	}
 	
 	function sc_bpc_page_create(){
+		if(!current_user_can('manage_options')) exit('Restricted');
 		if(isset($_POST['sc-pages'])&&$_POST['sc-pages']!=''){
 			//form submitted
 			if(preg_match_all('/(\d+\|(-|new)?\d+\|[^\|]*\|[^\n]*)/',$_POST['sc-pages'],$match_pg)){
