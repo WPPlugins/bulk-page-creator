@@ -3,7 +3,7 @@
 Plugin Name: Bulk Page Creator
 Plugin URI: https://solid-code.co.uk/
 Description: Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site.
-Version: 1.1.1
+Version: 1.1.2
 Author: Dagan Lev
 Author URI: https://solid-code.co.uk
 
@@ -77,15 +77,21 @@ if (!class_exists("sc_bulk_page_creator")) {
 						
 						$pcontent = '';
 						if($_POST['pcontent']=='2'){
-							$pcontent = str_ireplace('[pagetitle]','<h1>' . htmlentities($rres[5]) . '</h1>',$_POST['sc-pages-content']);
+							$pcontent = str_ireplace('[pagetitle]','<h1>' . sanitize_text_field(htmlentities($rres[5])) . '</h1>',sanitize_textarea_field($_POST['sc-pages-content']));
 						}
 						
+						//sanitize type
+						$posttype = 'publish';
+						if(isset($_POST['posttype']) && preg_match('#^(draft|publish)$#', $_POST['posttype'])){
+							$posttype = $_POST['posttype'];
+						}
+
 						$params = array( 
 							'post_type' => 'page',
-							'post_status' => $_POST['posttype'],
+							'post_status' => $posttype,
 							'post_parent' => $parent,
-							'post_title' => rtrim($rres[5]),
-							'page_template' => rtrim($rres[6]),
+							'post_title' => sanitize_text_field(rtrim($rres[5])),
+							'page_template' => sanitize_text_field(rtrim($rres[6])),
 							'post_content' => $pcontent);
 						
 						global $wpdb;
@@ -145,7 +151,7 @@ if (!class_exists("sc_bulk_page_creator")) {
 				</tr>
 			</table>
 			
-			<form id="sc-add-pages" name="sc-add-pages" method="post" action="?page=<?php echo $_GET['page']; ?>">
+			<form id="sc-add-pages" name="sc-add-pages" method="post" action="?page=sc_bpc_page">
 				<textarea id="sc-pages" name="sc-pages" style="display:none;"></textarea>
 				<p>When you are ready to commit your changes to the site just click the button below...</p>
 				<select id="pcontent" name="pcontent">

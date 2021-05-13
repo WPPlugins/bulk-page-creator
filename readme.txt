@@ -2,7 +2,7 @@
 Contributors: DaganLev
 Tags: Solid Code, Dagan Lev, Bulk Page Creator, batch action, add pages, add posts
 Requires at least: 3.1
-Tested up to: 5.0.0
+Tested up to: 5.7.2
 Stable tag: trunk
 
 Allows you to create multiple pages in a batch/bulk manner saving time when initially setting up your WordPress site
@@ -53,6 +53,9 @@ Added support for HTTPS logins
 Deprecated class constructor for PHP 7 support
 
 = 1.1.1 =
+Maintenance Version Release
+
+= 1.1.2 =
 Maintenance Version Release
 
 == Screenshots ==
