@@ -58,6 +58,9 @@ Maintenance Version Release
 = 1.1.2 =
 Maintenance Version Release
 
+= 1.1.3 =
+Maintenance Version Release - Quick Fix
+
 == Screenshots ==
 
 1. View of bulk page creator screen
